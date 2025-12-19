@@ -22,8 +22,8 @@
         }
     ],
     "require": {
-        "dnadesign/silverstripe-elemental": "^4.9.0",
-        "nglasl/silverstripe-extensible-search": "^4.1.6"
+        "dnadesign/silverstripe-elemental": "^5",
+        "nglasl/silverstripe-extensible-search": "dev-feat-silverstripe-5"
     },
     "require-dev": {
         "phpunit/phpunit": "^9.5",

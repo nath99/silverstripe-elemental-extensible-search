@@ -40,7 +40,7 @@ class ElementalExtensibleSearchTest extends SapphireTest
     public function testTemplate()
     {
         $element = $this->objFromFixture(ElementalExtensibleSearch::class, 'elementwithsearchpage');
-        $element->doPublish();
+        $element->publishRecursive();
 
         $template = $element->forTemplate()->RAW();
 
@@ -55,10 +55,10 @@ class ElementalExtensibleSearchTest extends SapphireTest
     public function testSearchPage()
     {
         $element = $this->objFromFixture(ElementalExtensibleSearch::class, 'elementwithsearchpage');
-        $element->doPublish();
+        $element->publishRecursive();
 
         $expectedSearchPage = $this->objFromFixture(ExtensibleSearchPage::class, 'searchpage');
-        $expectedSearchPage->doPublish();
+        $expectedSearchPage->publishRecursive();
 
         $searchPage = $element->getSearchPage();
 
@@ -73,7 +73,7 @@ class ElementalExtensibleSearchTest extends SapphireTest
     public function testSearchNoPage()
     {
         $element = $this->objFromFixture(ElementalExtensibleSearch::class, 'elementwithnosearchpage');
-        $element->doPublish();
+        $element->publishRecursive();
 
         $searchPage = $element->getSearchPage();
 
@@ -87,10 +87,10 @@ class ElementalExtensibleSearchTest extends SapphireTest
     public function testSearchForm()
     {
         $element = $this->objFromFixture(ElementalExtensibleSearch::class, 'elementwithsearchpage');
-        $element->doPublish();
+        $element->publishRecursive();
 
         $expectedSearchPage = $this->objFromFixture(ExtensibleSearchPage::class, 'searchpage');
-        $expectedSearchPage->doPublish();
+        $expectedSearchPage->publishRecursive();
 
         $controller = Controller::curr();
         $searchForm = $element->getElementSearchForm($controller->getRequest());
@@ -104,7 +104,7 @@ class ElementalExtensibleSearchTest extends SapphireTest
     public function testSearchNoForm()
     {
         $element = $this->objFromFixture(ElementalExtensibleSearch::class, 'elementwithnosearchpage');
-        $element->doPublish();
+        $element->publishRecursive();
 
         $searchForm = $element->getElementSearchForm();
 
